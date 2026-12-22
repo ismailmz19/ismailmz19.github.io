@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ismail Mzouri · Data & AI Engineer</title>
+<meta name="description" content="Ismail Mzouri: data and machine learning engineer in Montréal. Data pipelines, ML systems, data quality. MEng Quality Systems Engineering, Concordia University.">
+<meta property="og:title" content="Ismail Mzouri · Data & AI Engineer">
+<meta property="og:description" content="Data pipelines, machine learning systems and data quality. Montréal, EN/FR.">
+<meta property="og:url" content="https://ismailmz19.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23e2e8f0'>IM</text></svg>">
+<style>
+:root{
+  --bg:#fbfaf8; --surface:#ffffff; --text:#14171c; --muted:#5b6470; --line:#e6e3de;
+  --accent:#1d4ed8; --accent-soft:#e8eefc; --chip:#f2f0ec;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0d1014; --surface:#14181e; --text:#e8eaed; --muted:#9aa3ad; --line:#252b33;
+        --accent:#7aa2ff; --accent-soft:#1a2440; --chip:#1b2027;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--serif);font-size:19px;color:var(--text);font-weight:600;letter-spacing:.2px}
+nav a{color:var(--muted);margin-left:22px;font-size:14.5px}
+nav a:hover{color:var(--text);text-decoration:none}
+.hero{padding:96px 0 72px}
+.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1.05;margin:18px 0 20px;letter-spacing:-.5px}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:680px;margin:0}
+.lede strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);color:var(--text);background:var(--surface);font-weight:500;font-size:15px}
+.btn:hover{text-decoration:none;border-color:var(--muted)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn svg{width:17px;height:17px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:64px}
+.facts div{background:var(--surface);padding:18px 20px}
+.facts b{display:block;font-family:var(--serif);font-weight:500;font-size:20px}
+.facts span{color:var(--muted);font-size:13.5px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:0 0 8px;letter-spacing:-.2px}
+.sub{color:var(--muted);margin:0 0 36px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--muted);transform:translateY(-2px)}
+.card.feature{grid-column:1/-1}
+.card .kind{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:20px;margin:10px 0 8px;font-weight:600}
+.card p{margin:0 0 14px;color:var(--muted)}
+.card ul{margin:0 0 16px;padding-left:18px;color:var(--muted)}
+.card li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chip{font:12.5px/1 var(--mono);background:var(--chip);color:var(--text);padding:6px 9px;border-radius:6px}
+.card .links{margin-top:16px;font-size:14.5px;font-weight:500}
+.timeline{display:grid;gap:0}
+.item{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.when{color:var(--muted);font:13.5px/1.5 var(--mono)}
+.item h3{margin:0;font-size:18px;font-weight:600}
+.org{color:var(--muted);margin:2px 0 10px}
+.item ul{margin:0;padding-left:18px}
+.item li{margin:4px 0}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.skill h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.contact{text-align:left}
+.contact .big{font-family:var(--serif);font-size:clamp(26px,4vw,36px);margin:0 0 10px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  nav{display:none}
+  .hero{padding:64px 0 48px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .projects,.skills{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Ismail Mzouri</a>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Data &amp; AI Engineer · Montréal</div>
+    <h1>I build data pipelines and machine learning systems you can trust.</h1>
+    <p class="lede">I'm <strong>Ismail Mzouri</strong>. I combine a computer science background with a master's in quality systems engineering, so data quality, testing and reliability are built into my work from the start. I work in English and French.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:Mzouri-is@outlook.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+      <a class="btn" href="https://github.com/ismailmz19"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      <a class="btn" href="#projects">See my work</a>
+    </div>
+    <div class="facts">
+      <div><b>MEng</b><span>Quality Systems Eng., Concordia</span></div>
+      <div><b>BSc</b><span>Computer Science, Al Akhawayn</span></div>
+      <div><b>EN · FR · AR</b><span>Fluent English &amp; French</span></div>
+      <div><b>Montréal</b><span>Québec, Canada</span></div>
+    </div>
+  </div>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Selected projects</h2>
+    <p class="sub">Each one is on GitHub with its code, tests and write-up.</p>
+    <div class="projects">
+      <article class="card feature">
+        <div class="kind">Data engineering</div>
+        <h3>Montréal public contracts audit analytics</h3>
+        <p>A reproducible pipeline that loads the City of Montréal's open contract data into PostgreSQL, models it as a star schema with dbt, and flags audit risks.</p>
+        <ul>
+          <li>Audit models for possible contract splitting, Benford's law anomalies, outliers and duplicate or near-duplicate vendors</li>
+          <li>Automated data quality tests, run in GitHub Actions CI on every push</li>
+          <li>One-command local run with Docker Compose and Make</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">dbt</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div>
+        <div class="links"><a href="https://github.com/ismailmz19/montreal-contracts-audit-analytics">View on GitHub →</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">Machine learning · MLOps</div>
+        <h3>Inbox triage and response helper</h3>
+        <p>Classifies emails from the Enron corpus into 5 categories and suggests replies, with the monitoring a real system needs.</p>
+        <ul>
+          <li>Weak supervision labelling and a PyTorch classifier (macro F1 0.749, AUROC 0.963)</li>
+          <li>Drift monitoring, continual learning and active learning, which cut labelling needs by 83 to 90%</li>
+        </ul>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">NLP</span></div>
+        <div class="links"><a href="https://github.com/ismailmz19/inbox-triage-response-helper">View on GitHub →</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">ML research</div>
+        <h3>Adversarial robustness of graph anomaly detection</h3>
+        <p>Research project with my supervisor at Concordia, extending TAM (NeurIPS 2023).</p>
+        <ul>
+          <li>Designed a relation camouflage attack that cut detection AUROC by up to 0.36</li>
+          <li>Proposed a Jaccard preprocessing defense that recovered up to 0.20 AUROC, tested on 4 datasets</li>
+        </ul>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">Graph ML</span></div>
+        <div class="links"><a href="https://github.com/ismailmz19/TAM-Adversarial-Robustness-GAD">View on GitHub →</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">Risk &amp; decision analysis</div>
+        <h3>Fraud detection deployment risk analysis</h3>
+        <p>Compares three fraud detection strategies for a fintech: XGBoost, logistic regression and rule-based.</p>
+        <ul>
+          <li>Loss parameters taken from real transaction amounts in the Kaggle credit card dataset</li>
+          <li>Minimax, minimax regret, EMV and EVPI, with Monte Carlo simulation</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">Monte Carlo</span></div>
+        <div class="links"><a href="https://github.com/ismailmz19/fraud-risk-analysis">View on GitHub →</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">Full stack · Capstone</div>
+        <h3>Orbitium</h3>
+        <p>A visual workflow orchestrator: draw a pipeline as a graph, write each step in any of 6 languages, and run every step in its own Docker container.</p>
+        <ul>
+          <li>React Flow canvas, FastAPI backend, and a Go engine that orders steps and streams live status</li>
+        </ul>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">Go</span><span class="chip">Docker</span></div>
+        <div class="links"><a href="https://github.com/ismailmz19/orbitium">View on GitHub →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+    <p class="sub">Engineering, security and stakeholder work across three countries.</p>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Jun – Sep 2024</div>
+        <div>
+          <h3>Software Engineer</h3>
+          <div class="org">DYN IT · Remote</div>
+          <ul>
+            <li>Built back-end pipelines that ingest and process real-time security events from multiple endpoints into Elasticsearch through FastAPI services, at 99.5% uptime.</li>
+            <li>Delivered a Next.js and Tailwind interface that made the analysts' threat detection workflow 40% more efficient.</li>
+            <li>Worked in Agile sprints with the cybersecurity team, turning requirements into tested releases.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Jul – Nov 2023</div>
+        <div>
+          <h3>Liaison Officer</h3>
+          <div class="org">IMF / World Bank Annual Meetings · Marrakech</div>
+          <ul>
+            <li>Coordinated communications between Malawi's Ministry of Finance, the IMF and the World Bank.</li>
+            <li>Received a Certificate of Recognition from Morocco's Ministry of Finance.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Jun – Sep 2023</div>
+        <div>
+          <h3>Consultant Intern, Information Security &amp; Compliance</h3>
+          <div class="org">Levio Consulting · Rabat</div>
+          <ul>
+            <li>Helped implement an ISO 27001 information security management system.</li>
+            <li>Ran a gap analysis that found 15+ non-conformities and mapped remediation to ISO 27001 controls.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="h-edu">
+    <h2 id="h-edu">Education</h2>
+    <p class="sub">Computer science, then engineering for quality and reliability.</p>
+    <div class="timeline">
+      <div class="item"><div class="when">Completed Dec 2026</div><div><h3>Master of Engineering, Quality Systems Engineering</h3><div class="org">Concordia University · Montréal</div><p style="margin:0">Applied AI/ML, statistical analysis, quality engineering and system optimization.</p></div></div>
+      <div class="item"><div class="when">2025</div><div><h3>Bachelor of Science, Computer Science</h3><div class="org">Al Akhawayn University · Ifrane, Morocco</div><p style="margin:0">Dean's List, Honors Program.</p></div></div>
+      <div class="item"><div class="when">Spring 2024</div><div><h3>Exchange semester, Computer Networks &amp; Cybersecurity</h3><div class="org">Monroe College · New York City</div></div></div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <p class="sub">Tools I've used in real projects.</p>
+    <div class="skills">
+      <div class="skill"><h3>Data</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">dbt</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Elasticsearch</span></div></div>
+      <div class="skill"><h3>Machine learning</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">XGBoost</span><span class="chip">Drift monitoring</span><span class="chip">Monte Carlo</span></div></div>
+      <div class="skill"><h3>Engineering</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">CI/CD</span><span class="chip">Linux</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <p class="big">Hiring for data, ML or engineering roles in Montréal?</p>
+    <p class="sub">I'd be glad to talk. Email is the fastest way to reach me.</p>
+    <div class="cta" style="margin-top:0">
+      <a class="btn primary" href="mailto:Mzouri-is@outlook.fr">Mzouri-is@outlook.fr</a>
+      <a class="btn" href="https://github.com/ismailmz19">github.com/ismailmz19</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Ismail Mzouri · Montréal, Québec</div></footer>
+</body>
+</html>
